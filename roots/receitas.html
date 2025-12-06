@@ -1,0 +1,506 @@
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receitas de Café Especiais | Cappuccino, Mocha e Mais | Coffee Recipes</title>
+  <meta name="description" content="Descubra receitas incríveis de café especial: cappuccino caseiro, café gelado cremoso, mocha artesanal, latte de baunilha, espresso com canela e affogato italiano. Aprenda a fazer bebidas deliciosas em casa.">
+  <meta name="keywords" content="receitas de café, cappuccino caseiro, café gelado, mocha artesanal, latte baunilha, espresso canela, affogato italiano, bebidas quentes, café especial">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Receitas de Café Especiais | Coffee Recipes Gallery">
+  <meta property="og:description" content="Descubra receitas incríveis de café especial: cappuccino, mocha, latte e muito mais. Aprenda a fazer bebidas deliciosas em casa.">
+  
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background-color: #441200;
+      color: #441200;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Layout components */
+    .main-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .header {
+      position: relative;
+      width: 100%;
+      background-color: #ffdc8b;
+      padding: 10px 16px;
+    }
+
+    .header-content {
+      position: relative;
+      width: 100%;
+      max-width: 1440px;
+      height: 140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .header-line {
+      position: absolute;
+      right: 392px;
+      bottom: 40px;
+      width: 122px;
+      height: 6px;
+      background-color: #000000;
+    }
+
+    .logo {
+      width: 72px;
+      height: 104px;
+      margin: 16px 0 0 8px;
+    }
+
+    .nav-menu {
+      display: none;
+      gap: 38px;
+      align-items: flex-start;
+      margin-top: 42px;
+    }
+
+    .nav-item {
+      font-size: 32px;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-weight: 400;
+      line-height: 48px;
+      color: #441200;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-item:hover {
+      color: #2563eb;
+      transform: scale(1.05);
+    }
+
+    .nav-item.active {
+      position: relative;
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: -0px;
+      width: 122px;
+      height: 7px;
+      background-color: #441200;
+    }
+
+    .hamburger {
+      display: block;
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: #441200;
+      cursor: pointer;
+      padding: 16px;
+      margin-top: 20px;
+    }
+
+    /* Hero section */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-background {
+      width: 100%;
+      height: 160px;
+      background-image: url('Receitas/imagens/café.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero-title {
+      font-size: 64px;
+      font-family: 'Brasilero 2018 Free', serif;
+      font-weight: 400;
+      line-height: 128px;
+      color: #ffdc8b;
+      text-align: center;
+      margin-top: -84px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .search-container {
+      width: 100%;
+      max-width: 864px;
+      margin: 40px 16px 0;
+      padding: 0 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 20px 30px 8px;
+      font-size: 20px;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 41px;
+      color: #441200;
+      background-color: #ffdc8b;
+      border: none;
+      border-radius: 24px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #441200;
+      opacity: 0.8;
+    }
+
+    /* Recipe grid */
+    .recipe-grid {
+      width: 100%;
+      max-width: 1356px;
+      margin: 58px 16px 0;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .recipe-card {
+      background-color: #ffdc8b;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(68, 18, 0, 0.2);
+    }
+
+    .recipe-image {
+      width: 100%;
+      height: 212px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .recipe-content {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .recipe-title {
+      font-size: 24px;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-weight: 400;
+      line-height: 43px;
+      color: #441200;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .recipe-description {
+      font-size: 18px;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-weight: 400;
+      line-height: 31px;
+      color: #441200;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .recipe-button {
+      background-color: #441200;
+      color: #ffdc8b;
+      font-size: 24px;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-weight: 400;
+      line-height: 44px;
+      padding: 0 34px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .recipe-button:hover {
+      background-color: #2563eb;
+      transform: scale(1.05);
+    }
+
+    .recipe-button:active {
+      transform: scale(0.95);
+    }
+
+    .recipe-icon {
+      position: absolute;
+      top: 92px;
+      left: 82px;
+      width: 32px;
+      height: 46px;
+      z-index: 3;
+    }
+
+    /*tipografiasssss */
+    h1 {
+      font-size: 64px;
+      font-family: 'Brasilero 2018 Free', serif;
+      font-weight: 400;
+      line-height: 128px;
+      color: #ffdc8b;
+    }
+
+    
+    button:focus, input:focus, a:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    
+    @media (min-width: 640px) {
+      .header {
+        padding: 10px 24px;
+      }
+
+      .search-container {
+        margin: 40px 32px 0;
+      }
+
+      .search-input {
+        font-size: 22px;
+      }
+
+      .recipe-grid {
+        grid-template-columns: repeat(2, 1fr);
+        margin: 58px 24px 0;
+        gap: 32px;
+      }
+
+      .recipe-title {
+        font-size: 26px;
+      }
+
+      .recipe-description {
+        font-size: 19px;
+      }
+
+      .recipe-button {
+        font-size: 26px;
+      }
+
+      .hero-title {
+        font-size: 96px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .header {
+        padding: 10px 30px;
+      }
+
+      .search-container {
+        margin: 40px 286px 0 288px;
+      }
+
+      .search-input {
+        font-size: 24px;
+      }
+
+      .recipe-grid {
+        margin: 58px 40px 0;
+        gap: 40px;
+      }
+
+      .recipe-title {
+        font-size: 28px;
+      }
+
+      .recipe-description {
+        font-size: 21px;
+      }
+
+      .recipe-button {
+        font-size: 28px;
+      }
+
+      .hero-title {
+        font-size: 112px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hamburger {
+        display: none;
+      }
+
+      .nav-menu {
+        display: flex;
+      }
+
+      .recipe-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+      }
+
+      .hero-title {
+        font-size: 128px;
+      }
+
+      .search-input {
+        font-size: 26px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .header-content {
+        padding: 0 30px;
+      }
+    }
+  </style>
+  
+  
+  </head>
+<body>
+  <div class="main-container">
+    <header class="header">
+      <div class="header-content">
+        <img src="imagens/logo_roots.png" alt="Logo do Roots" class="logo">
+        
+        <button class="hamburger" aria-label="Menu">☰</button>
+        
+        <nav class="nav-menu" role="navigation">
+          <a href="index.html" class="nav-item" role="menuitem">Home</a>
+          <a href="#" class="nav-item active" role="menuitem">Receitas</a>
+          <a href="RootSCoffeeAboutUsPage.html" class="nav-item" role="menuitem">Sobre nós</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="hero-section">
+      <div class="hero-background"></div>
+      <h1 class="hero-title">RECEITAS</h1>
+      
+      <div class="search-container">
+        <input 
+          type="search" 
+          class="search-input" 
+          placeholder="Pesquise uma receita aqui!"
+          aria-label="Pesquisar receitas de café"
+        >
+      </div>
+
+      <section class="recipe-grid">
+        <article class="recipe-card">
+          <img src="imagens/capuccino.png" alt="Cappuccino caseiro com espuma cremosa" class="recipe-image">
+          <div class="recipe-content">
+            <h2 class="recipe-title">Capuccino caseiro</h2>
+            <p class="recipe-description">Capuccino saboroso com<br>espuma cremosa</p>
+            <a href="capuccino_receita.html" class="recipe-button" >Ver receita</a>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <img src="imagens/café_gelado.png" alt="Café gelado cremoso refrescante" class="recipe-image">
+          <div class="recipe-content">
+            <h2 class="recipe-title">Café Gelado cremoso</h2>
+            <p class="recipe-description">Café refrescante com toque<br>de leite e gelo triturado</p>
+            <a href="café_gelado_receita.html" class="recipe-button">Ver receita</a>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <img src="imagens/mocha.png" alt="Mocha artesanal com chocolate" class="recipe-image">
+          <div class="recipe-content">
+            <h2 class="recipe-title">Mocha artesanal</h2>
+            <p class="recipe-description">Combinação irresistível de café,<br>chocolate e leite vaporizado</p>
+            <a href="mocha_artesana_receital.html" class="recipe-button">Ver receita</a>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <img src="imagens/latte.png" alt="Latte de baunilha suave" class="recipe-image">
+          <div class="recipe-content">
+            <h2 class="recipe-title">Latte de baunilha</h2>
+            <p class="recipe-description">Café suave com essência de<br>baunilha e espuma aveludada</p>
+            <a href="Latte_receita.html" class="recipe-button">Ver receita</a>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <img src="imagens/espresso.png" alt="Espresso com canela aromático" class="recipe-image">
+          <div class="recipe-content">
+            <h2 class="recipe-title">Espresso com canela</h2>
+            <p class="recipe-description">Café encorpado com aroma<br>marcante de canela em pó</p>
+            <a href="espresso_receita.html" class="recipe-button">Ver receita</a>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <img src="imagens/affogato.png" alt="Affogato italiano com sorvete" class="recipe-image">
+          <div class="recipe-content">
+            <h2 class="recipe-title">Affogato Italiano</h2>
+            <p class="recipe-description">Café espresso servido sobre<br>uma bola de sorvete de creme</p>
+            <a href="affogato_italiano_receita.html" class="recipe-button">Ver receita</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger?.addEventListener('click', () => {
+      navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    // Search functionality
+    const searchInput = document.querySelector('.search-input');
+    const recipeCards = document.querySelectorAll('.recipe-card');
+
+    searchInput?.addEventListener('input', (e) => {
+      const searchTerm = e.target.value.toLowerCase();
+      
+      recipeCards.forEach(card => {
+        const title = card.querySelector('.recipe-title')?.textContent.toLowerCase();
+        const description = card.querySelector('.recipe-description')?.textContent.toLowerCase();
+        
+        if (title?.includes(searchTerm) || description?.includes(searchTerm)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = searchTerm === '' ? 'block' : 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
