@@ -1,0 +1,399 @@
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receita capuccino | RootS Coffee </title>
+  
+  <style>
+    /* deixando o css por aqui mesmo*/
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background-color: #441200;
+      color: #ffdc8b;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+   
+    .main-container {
+      display: flex;
+      flex-direction: column;
+      gap: 206px;
+      justify-content: flex-start;
+      align-items: center;
+      width: 100%;
+      min-height: 100vh;
+    }
+    
+    .content-wrapper {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      width: 100%;
+      flex: 1;
+    }
+    
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+      background-color: #ffdc8b;
+      padding: 10px 16px;
+    }
+    
+    .logo {
+      width: 72px;
+      height: 104px;
+      margin-bottom: 16px;
+      margin-left: 8px;
+    }
+    
+    .nav-menu {
+      display: none;
+    }
+    
+    .nav-item {
+      font-size: 18px;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-weight: 400;
+      line-height: 24px;
+      text-align: left;
+      color: #441200;
+      text-decoration: none;
+      padding: 8px 12px;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-item:hover {
+      background-color: rgba(68, 18, 0, 0.1);
+      border-radius: 4px;
+    }
+    
+    .nav-item.active {
+      position: relative;
+    }
+    
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 15px;
+      left: 18px;
+      right: 18px;
+      height: 6px;
+      background-color: #441200;
+    }
+    
+ 
+    .hero-banner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    
+    .hero-image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      justify-content: flex-start;
+      align-items: center;
+      width: 100%;
+      max-width: 1368px;
+      margin-top: 66px;
+      padding: 0 16px;
+    }
+    
+    .page-title {
+      font-size: 48px;
+      font-family: 'Brasilero 2018 Free', serif;
+      font-weight: 400;
+      line-height: 48px;
+      text-align: center;
+      color: #ffdc8b;
+      text-transform: lowercase;
+    }
+    
+    .content-text {
+      font-size: 18px;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-weight: 400;
+      line-height: 28px;
+      text-align: center;
+      color: #ffdc8b;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    
+    .brand-highlight {
+      font-size: 22px;
+      font-family: 'Brasilero 2018 Free', serif;
+      font-weight: 400;
+      line-height: 28px;
+      color: #ffdc8b;
+    }
+    
+    .content-logo {
+      width: 48px;
+      height: 69px;
+      margin: 0 auto;
+    }
+    
+    .footer {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 34px;
+    }
+    
+    .footer-content {
+      background-color: #ffdc8b;
+      padding: 18px 24px;
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+    
+    .footer-text {
+      font-size: 16px;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-weight: 400;
+      line-height: 24px;
+      text-align: left;
+      color: #441200;
+    }
+    
+
+    @media (min-width: 640px) {
+      .header {
+        padding: 10px 24px;
+      }
+      
+      .hero-image {
+        height: 180px;
+      }
+      
+      .page-title {
+        font-size: 64px;
+        line-height: 64px;
+      }
+      
+      .content-text {
+        font-size: 20px;
+        line-height: 30px;
+      }
+      
+      .brand-highlight {
+        font-size: 24px;
+        line-height: 30px;
+      }
+      
+      .main-content {
+        gap: 28px;
+        padding: 0 24px;
+      }
+      
+      .footer-content {
+        padding: 18px 32px;
+      }
+      
+      .footer-text {
+        font-size: 18px;
+        line-height: 27px;
+      }
+    }
+    
+
+      
+      .nav-menu {
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        align-items: flex-start;
+        align-self: center;
+      }
+      
+      .nav-item {
+        font-size: 20px;
+        line-height: 30px;
+        padding: 12px 16px;
+      }
+      
+      .hero-image {
+        height: 208px;
+      }
+      
+      .page-title {
+        font-size: 80px;
+        line-height: 80px;
+      }
+      
+      .content-text {
+        font-size: 24px;
+        line-height: 32px;
+      }
+      
+      .brand-highlight {
+        font-size: 28px;
+        line-height: 32px;
+      }
+      
+      .main-content {
+        gap: 32px;
+        padding: 0 32px;
+      }
+      
+      .content-logo {
+        width: 60px;
+        height: 86px;
+      }
+    
+    @media (min-width: 1024px) {
+      .header {
+        padding: 10px 30px;
+      }
+      
+      .nav-menu {
+        gap: 38px;
+      }
+      
+      .nav-item {
+        font-size: 32px;
+        line-height: 48px;
+        padding: 16px 20px;
+      }
+      
+      .page-title {
+        font-size: 128px;
+        line-height: 128px;
+      }
+      
+      .content-text {
+        font-size: 32px;
+        line-height: 38px;
+      }
+      
+      .brand-highlight {
+        font-size: 40px;
+        line-height: 38px;
+      }
+      
+      .main-content {
+        gap: 34px;
+        padding: 0 36px;
+      }
+      
+      .content-logo {
+        width: 72px;
+        height: 104px;
+      }
+      
+      .footer-content {
+        padding: 18px 40px;
+      }
+      
+      .footer-text {
+        font-size: 24px;
+        line-height: 36px;
+      }
+    }
+    
+    @media (min-width: 1280px) {
+      .main-container {
+        gap: 206px;
+      }
+    }
+    
+    .nav-item:focus {
+      outline: 2px solid #441200;
+      outline-offset: 2px;
+    }
+    
+    .nav-item:active {
+      transform: scale(0.98);
+    }
+    
+ 
+    
+ 
+  </style>
+  
+ 
+<body>
+  <div class="main-container">
+    <div class="content-wrapper">
+      <header class="header">
+        <img src=" imagens/logo.png" alt="Logo" class="logo">
+        
+  
+        
+        <nav class="nav-menu" role="navigation">
+          <a href="receitas.html" class="nav-item" role="menuitem">Voltar</a>
+        </nav>
+      </header>
+      
+      <section class="hero-banner">
+        <img src="imagens/arvres.png" alt="arvores né" class="hero-image">
+      </section>
+      
+      <main class="main-content">
+        <h1 class="page-title">Receita de latte de baunilha</h1>
+        
+        <div class="content-text">
+
+           
+          <p style="text-align: left;">
+        
+          <strong> ingredientes: </strong> <br>
+          
+            - 2 colheres de chá de café solúvel <br>
+            - 6 cubos de gelo <br>
+            - 60ml de água quente <br>
+            - 150ml de leite <br>
+            - 1 colher de sopa de xarope de baunilha <br>
+          </p>
+          
+          <p>
+            <strong> Modo de preparo </strong> 
+        </p>
+
+        <p style="text-align: left;"> 1 - adicione 60ml de água quente a 2 colheres de café solúvel e adicione uma colher de sopa de xarope de baunilha. <br>
+2 - espume os 150ml de leite com um batedor portátil <br>
+3 -em um copo adicione os gelos e logo após o leite espumado, por fim adicione a mistura de café com xarope de baunilha </p>
+        </div>
+        
+        <img src="imagens/logoamarelinh.png" alt="logo so que amarelo" class="content-logo">
+      </main>
+    </div>
+    
+    <footer class="footer">
+      <div class="footer-content">
+        <p class="footer-text">RootS. coffee news</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
